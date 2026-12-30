@@ -12,8 +12,9 @@ then stop for approval. The spec and mockup are in `typewriter-handoff.zip` on t
   installed on the tablet, and the owner reports it works. Milestone 2 is next.
 - Small fix for Milestone 2: the build warns that `actions/upload-artifact@v4`
   targets Node 20. Move to a current version.
-- GitHub is now connected to Claude: commit on a branch and push it. The owner
-  merges through a pull request into this repo's `main`.
+- GitHub is connected to Claude. The owner wants Claude to do the GitHub work:
+  branch, commit, push, open a pull request into `styxnix66/OpenDraft` main (never
+  upstream) and merge it once the owner approves the milestone's changes.
 - Signing key: stored as repository secrets `ANDROID_KEYSTORE_BASE64` and
   `ANDROID_KEYSTORE_PASSWORD`. Never ask for it in chat or make a new one.
 - Build: Actions > Typewriter Android build > Run workflow. See `docs/typewriter.md`.
