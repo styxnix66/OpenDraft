@@ -290,6 +290,13 @@ Requires Python 3.12+, Node.js 18+, and Git. See [docs/INSTALLATION.md](docs/INS
 
 ---
 
+## Typewriter fork credits
+
+Desk art and typewriter sounds come from [Inkrail](https://github.com/Aaryanverma/inkrail)
+(MIT, Copyright 2026 Aaryan Verma); the recordings are CC0. See
+[the licence](frontend/public/typewriter/LICENSE-inkrail.txt) and
+[sound credits](frontend/public/typewriter/Sound-Credits.txt).
+
 ## License
 
 OpenDraft is open-source software licensed under the [MIT License](LICENSE). Free to use, modify, and distribute.
