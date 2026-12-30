@@ -1,0 +1,69 @@
+Inkrail typewriter recordings
+
+The six presets use separate recordings. Each set of three letter keys is
+cut from three different strikes on the same machine. The recordists
+released these sounds under CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Classic — Hermes Precisa 305
+Joseph SARDIN, BigSoundBank. “Typewriter #2” provides the three keys and
+the carriage return. “Typewriter, space” and “Typewriter, Bell #1” provide
+the space bar and margin bell.
+https://bigsoundbank.com/typewriter-2-s2835.html
+https://bigsoundbank.com/typewriter-space-s2843.html
+https://bigsoundbank.com/typewriter-bell-s2844.html
+
+Soft — Hermes 3000
+supersupernator, “supersuper_Typewriter.wav”. Three keys and the bell,
+with high frequencies gently rolled off for quieter writing.
+https://freesound.org/people/supersupernator/sounds/519622/
+
+Royal — Royal Quiet De Luxe
+videog, “Typing on a typewriter”. Three keys, the margin bell and the
+following carriage return.
+https://freesound.org/people/videog/sounds/240839/
+
+Vintage — 1930s manual typewriter
+monotraum, “old typewriter.wav”. Three keys and the hand-operated return.
+https://freesound.org/people/monotraum/sounds/434027/
+
+Portable — Hermes Baby
+evsecrets, “Typing on a typewriter with ding at end of each line.wav”.
+Three keys, the bell and the carriage slide and stop.
+https://freesound.org/people/evsecrets/sounds/334458/
+
+Electric — IBM Selectric II
+secretmojo, “Typewriter, IBM Selectric II”. Three powered print cycles.
+The recordist describes this machine's bell as broken. Inkrail supplies
+its own margin bell and powered return.
+https://freesound.org/people/secretmojo/sounds/224012/
+
+Inkrail trimmed the recordings, mixed them to mono, filtered background
+noise, adjusted levels and faded the cuts. Classic uses the downstroke
+of the recorded space bar. The other five space bars combine mechanical
+movement from each machine's recorded keystrokes with synthesized impacts.
+The remaining ten sounds are synthesized for the individual machines.
+
+Interactive letter — paper unfolding
+“opening_note” by dalexgray, released under CC0 1.0 Universal. One sheet
+of paper unfolded close to a stereo microphone. Inkrail trimmed one
+gesture, rolled off low rumble, adjusted its level and faded the cut.
+The opening track pairs a synthesized wax crack with this recording
+480 ms later. Rebuild it with scripts/generate-letter-opening.py.
+https://freesound.org/people/dalexgray/sounds/711853/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Ambient sounds — Fire
+“Fireplace Burning” by AugustSandberg, released under CC0 1.0 Universal.
+Pine logs burning in a cabin fireplace, recorded in stereo. Inkrail
+trimmed the recording, balanced the channels, adjusted the tone and softened
+the loudest snaps. Rumble, crackles and individual pops from the same
+recording play independently.
+https://freesound.org/people/AugustSandberg/sounds/508844/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Other ambient sounds
+Rain, Ocean, Train, Rain on Roof and Quiet Night are
+original stereo textures and sounds synthesized for Inkrail. They use
+filtered noise, modeled impacts and pitched calls, with no third-party
+recordings. The source is scripts/generate-ambience.py.

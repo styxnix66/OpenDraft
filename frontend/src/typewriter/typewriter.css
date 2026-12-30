@@ -1,0 +1,176 @@
+/* Typewriter mode. Screen only, so print and PDF are untouched, and off under
+   Increase Contrast. Nothing here may change the page's size or text metrics. */
+@media screen {
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main {
+    --tw-sheet: var(--tw-day);
+    --tw-grain: var(--tw-tile-day);
+    --tw-blend: multiply;
+    /* How much of the plain sheet colour covers the grain. */
+    --tw-veil: color-mix(in srgb, var(--tw-sheet) calc((1 - var(--tw-strength)) * 100%), transparent);
+    --tw-gap: #121111;
+    --page-paper: var(--tw-day);
+    --page-ink: #171310;
+    --page-ink-muted: #6f675a;
+    --page-ink-faint: #948b7c;
+    --page-ink-placeholder: #a89f8e;
+    --page-grammar-style: #1d5fae;
+  }
+  :root[data-typewriter="on"][data-dark-pages="on"]:not([data-theme="light"]):not([data-contrast="more"]) .editor-main {
+    --tw-sheet: var(--tw-night);
+    --tw-grain: var(--tw-tile-night);
+    --tw-blend: screen;
+    /* Grain is half as strong by night. */
+    --tw-veil: color-mix(in srgb, var(--tw-sheet) calc((1 - var(--tw-strength) * 0.5) * 100%), transparent);
+    --page-paper: var(--tw-night);
+    --page-ink: #efe6cc;
+    --page-ink-muted: #b3aa94;
+    --page-ink-faint: #8d8675;
+    --page-ink-placeholder: #7b7566;
+    --page-grammar-style: #8cbbff;
+  }
+
+  /* ── The sheet ── */
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main:not(.phone-layout) .page {
+    background-color: var(--tw-sheet);
+    background-image: linear-gradient(var(--tw-veil), var(--tw-veil)), var(--tw-grain);
+    background-blend-mode: normal, var(--tw-blend);
+    outline: none;
+  }
+  /* The same paper carried out to each side. Decoration only: it takes no
+     room, so margins, line breaks and page count are exactly as before. */
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main:not(.phone-layout) .page::before,
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main:not(.phone-layout) .page::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: var(--tw-extend, 0px);
+    pointer-events: none;
+    background-color: var(--tw-sheet);
+    background-blend-mode: normal, normal, var(--tw-blend);
+  }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main:not(.phone-layout) .page::before {
+    right: 100%;
+    background-image: linear-gradient(90deg, rgb(0 0 0 / 0.12), transparent 60%), linear-gradient(var(--tw-veil), var(--tw-veil)), var(--tw-grain);
+    background-position: 0 0, 0 0, right top;
+  }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main:not(.phone-layout) .page::after {
+    left: 100%;
+    background-image: linear-gradient(270deg, rgb(0 0 0 / 0.12), transparent 60%), linear-gradient(var(--tw-veil), var(--tw-veil)), var(--tw-grain);
+    background-position: 0 0, 0 0, calc(-1 * var(--tw-page-width, 0px)) 0;
+  }
+
+  /* Pages stay separate; the gap between them runs the width of the sheet. */
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main .page-sep-gap {
+    position: relative;
+    background: var(--tw-gap);
+  }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main:not(.phone-layout) .page-sep-gap::before {
+    content: "";
+    position: absolute;
+    inset: 0 calc(-1 * var(--tw-extend, 0px));
+    background: var(--tw-gap);
+  }
+
+  /* ── Backdrop ── */
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-center {
+    position: relative;
+    background: #111012 center / cover;
+  }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-center::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main-area { position: relative; }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main:not(.phone-layout) {
+    background: transparent;
+    scrollbar-color: #6e5d38 transparent;
+  }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main::-webkit-scrollbar-track { background: transparent; }
+  :root[data-typewriter="on"]:not([data-contrast="more"]) .editor-main::-webkit-scrollbar-thumb { border-color: #111012; }
+
+  :root[data-typewriter="on"][data-typewriter-backdrop="blinds"]:not([data-contrast="more"]) .editor-center {
+    background: repeating-linear-gradient(168deg, #0b0b0c 0 34px, #2b2a28 34px 52px);
+  }
+  :root[data-typewriter="on"][data-typewriter-backdrop="blinds"]:not([data-contrast="more"]) .editor-center::before {
+    background: radial-gradient(ellipse at 50% 55%, transparent 20%, rgb(0 0 0 / 0.82) 75%);
+  }
+  :root[data-typewriter="on"][data-typewriter-backdrop="hearth"]:not([data-contrast="more"]) .editor-center {
+    background-image: url("./desk/desk-hearth-study.jpg");
+  }
+  :root[data-typewriter="on"][data-typewriter-backdrop="hearth"]:not([data-contrast="more"]) .editor-center::before {
+    background: radial-gradient(circle at 12% 70%, rgb(255 140 50 / 0.22), transparent 34%);
+    animation: tw-flicker 2.3s steps(9) infinite;
+  }
+  :root[data-typewriter="on"][data-typewriter-backdrop="rain"]:not([data-contrast="more"]) .editor-center {
+    background-image: url("./desk/desk-rain-study.jpg");
+  }
+  :root[data-typewriter="on"][data-typewriter-backdrop="rain"]:not([data-contrast="more"]) .editor-center::before {
+    background: repeating-linear-gradient(100deg, transparent 0 23px, rgb(180 210 255 / 0.09) 23px 24px, transparent 24px 57px);
+    background-size: 200px 400px;
+    animation: tw-rain 0.7s steps(10) infinite;
+  }
+  /* By night the room is darker too. */
+  :root[data-typewriter="on"][data-dark-pages="on"]:not([data-theme="light"]):not([data-contrast="more"]) .editor-center::before {
+    background-color: rgb(0 0 0 / 0.5);
+  }
+
+  @keyframes tw-flicker { 50% { opacity: 0.55; } }
+  @keyframes tw-rain { to { background-position: -70px 400px; } }
+
+  /* ── Style button and panel (colours from the mockup) ── */
+  .tw-controls {
+    position: absolute;
+    inset-inline-end: 22px;
+    bottom: 14px;
+    z-index: 40;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+    max-height: calc(100% - 28px);
+  }
+  .tw-button,
+  .tw-panel .od-select {
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid #6e5d38;
+    border-radius: 3px;
+    background: #1d1b1b;
+    color: #d9c79a;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .tw-controls .tw-panel .od-select { background: #1d1b1b !important; color: #d9c79a !important; border-color: #6e5d38 !important; }
+  .tw-panel {
+    width: 300px;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid #6e5d38;
+    border-radius: 3px;
+    background: #0e0d0e;
+    color: #d9c79a;
+    box-shadow: 0 12px 30px rgb(0 0 0 / 0.45);
+    font-size: 13px;
+  }
+  .tw-panel h2 { margin: 0; font-size: 13px; }
+  .tw-panel label { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; flex-shrink: 0; }
+  .tw-panel input[type="range"] { width: 170px; height: 44px; accent-color: #a3271d; }
+  .tw-panel input[type="checkbox"] { width: 24px; height: 24px; accent-color: #a3271d; }
+  .tw-swatches { display: grid; grid-template-columns: repeat(5, 44px); gap: 10px; justify-content: space-between; flex-shrink: 0; }
+  .tw-swatch { width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 2px solid #6e5d38; cursor: pointer; }
+  .tw-swatch[aria-pressed="true"] { outline: 3px solid #d5533f; outline-offset: 2px; }
+  .tw-button:focus-visible, .tw-swatch:focus-visible { outline: 3px solid #d5533f; outline-offset: 2px; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  :root[data-typewriter="on"] .editor-center::before { animation: none !important; }
+}
+@media print {
+  .tw-controls { display: none !important; }
+}

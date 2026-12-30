@@ -153,6 +153,7 @@ import FormatPanel from './FormatPanel';
 import StatusBar from './StatusBar';
 import { StatusItem } from './StatusItems';
 import { useTypingSound } from '../hooks/useTypingSound';
+import TypewriterLayer from '../typewriter/TypewriterLayer';
 import SearchReplace, { createSearchPlugin } from './SearchReplace';
 import GoToPage from './GoToPage';
 import ElementPicker from './ElementPicker';
@@ -6745,6 +6746,7 @@ const ScreenplayEditor: React.FC = () => {
       {!isHistoryMode && <MenuBar editor={editor} onDocumentSaved={handleDocumentSaved} captureWritingSave={captureWritingSave} onCollaborate={handleCollaborate} onJoinCollab={openJoinCollab} isCollabActive={collabMode} isCollabGuest={collabMode && !isCollabHost} canEditDocumentFormat={!collabMode || collabRole === 'editor'} />}
       {!isHistoryMode && <Toolbar editor={editor} />}
       {!isHistoryMode && <LayoutDialog />}
+      {!isHistoryMode && <TypewriterLayer editorMain={editorMainEl} />}
       <div className={`editor-layout${foldDock ? ' fold-layout' : ''}${foldNavigationClass}${companionDocked && foldState.fold === 'flat' ? ` fold-companion-${companionPlacement}` : ''}`} style={{ '--fold-nav-width': `${FOLD_NAV_WIDTH}px` } as React.CSSProperties}>
         {dockLayout ? (
           <>

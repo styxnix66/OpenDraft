@@ -107,7 +107,7 @@ jobs:
           cp "$APK" "out/OpenDraft-Typewriter-${{ github.run_number }}.apk"
 
       - name: Keep the APK as a download
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: OpenDraft-Typewriter-APK
           path: out/*.apk

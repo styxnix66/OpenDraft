@@ -8,10 +8,13 @@ then stop for approval. The spec and mockup are in `typewriter-handoff.zip` on t
 ## Where things stand
 - Repo: `styxnix66/OpenDraft` (public). Never open a PR against the upstream repo.
 - Milestone 0 (spec check) done.
-- Milestone 1 (Android build) done: merged through PR 1, built with a green check,
-  installed on the tablet, and the owner reports it works. Milestone 2 is next.
-- Small fix for Milestone 2: the build warns that `actions/upload-artifact@v4`
-  targets Node 20. Move to a current version.
+- Milestone 1 (Android build) done and installed on the tablet.
+- Milestone 2 (paper, colours, textures, backdrop, master switch) built; waiting
+  for the owner to try it and approve. Milestone 3 (carriage and rail) is next.
+- Hiding the toolbar and scene panel, and the bottom row of element buttons, are
+  not built yet: propose them with Milestone 3.
+- The owner only uses English. Don't translate; typewriter wording lives in
+  `frontend/src/typewriter/strings.ts`, not in the app's translation files.
 - GitHub is connected to Claude. The owner wants Claude to do the GitHub work:
   branch, commit, push, open a pull request into `styxnix66/OpenDraft` main (never
   upstream) and merge it once the owner approves the milestone's changes.

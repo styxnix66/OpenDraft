@@ -109,6 +109,7 @@ import { INDUSTRY_STANDARD_ID } from '../stores/formattingTypes';
 import { getCurrentElementRule, getLockedFormatting } from '../utils/effectiveFormatting';
 import { selectionStartsNewPage } from '../editor/extensions';
 import { exporterNeedsDialog, pluginRegistry, resolvePluginText } from '../plugins/registry';
+import { useTypewriterMenuItem } from '../typewriter/menu';
 import { toggleWholeNavigator, useNavigatorShown } from '../utils/panelActions';
 import { useTableReadStore } from '../stores/tableReadStore';
 import { isAiProviderConfigured, useVoiceSettingsStore } from '../stores/voiceSettingsStore';
@@ -537,6 +538,7 @@ const MenuBar: React.FC<MenuBarProps> = ({
   const keyFor = (id: ShortcutCommandId): string | undefined => formatShortcut(commandKeys[id]) || undefined;
   const tableReadOpen = useTableReadStore((s) => s.open);
   const navigatorShown = useNavigatorShown();
+  const typewriterMenuItem = useTypewriterMenuItem();
   const {
     indexCardsOpen,
     toggleIndexCards,
@@ -4468,6 +4470,7 @@ const MenuBar: React.FC<MenuBarProps> = ({
           disabled: !editor,
         },
         { separator: true, label: '' },
+        typewriterMenuItem,
         {
           icon: <FaBullseye />, label: t('menu:view.focusMode'),
           children: [
